@@ -1,14 +1,15 @@
 services:
   - type: web
     name: santra-sunucu
-    runtime: docker
-    rootDir: server
+    runtime: node
     plan: free
+    region: frankfurt
+    rootDir: server
+    buildCommand: node --version
+    startCommand: node src/index.js
     healthCheckPath: /health
     envVars:
       - key: API_SPORTS_KEY
-        sync: false
-      - key: TENNIS_API_KEY
-        sync: false
-      - key: FIREBASE_SERVICE_ACCOUNT
-        sync: false
+        sync: false # kurulumda sorulur, depoya yazılmaz
+      - key: LIVE_TTL_SECONDS
+        value: "120" # günde 100 isteklik ücretsiz plan için; ücretli planda 20 yap
