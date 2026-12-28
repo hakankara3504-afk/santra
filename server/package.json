@@ -1,0 +1,12 @@
+{
+  "name": "santra-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Santra uygulaması için veri sunucusu: API anahtarlarını saklar, yanıtları önbelleğe alır, bildirim gönderir.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  }
+}

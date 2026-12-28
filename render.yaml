@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: santra-sunucu
+    runtime: docker
+    rootDir: server
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: API_SPORTS_KEY
+        sync: false
+      - key: TENNIS_API_KEY
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false
